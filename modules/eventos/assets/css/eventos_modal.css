@@ -1,0 +1,329 @@
+/**
+ * Modais do módulo Eventos (sem Bootstrap)
+ */
+.eventos-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.eventos-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.eventos-modal-panel {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 28rem;
+    max-height: min(90vh, 720px);
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.25),
+        0 0 0 1px rgba(0, 0, 0, 0.05);
+    overflow-y: auto;
+    overflow-x: visible;
+}
+
+.eventos-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #e2e8f0;
+    background: linear-gradient(135deg, #fafafa 0%, #fff 100%);
+    flex-shrink: 0;
+}
+
+.eventos-modal-title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.eventos-modal-title i {
+    color: #6366f1;
+}
+
+.eventos-modal-close {
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.eventos-modal-close:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.eventos-modal-body {
+    padding: 1.25rem;
+    overflow: visible;
+    flex: 1;
+    min-height: 0;
+}
+
+.eventos-modal-body .eventos-field {
+    margin-bottom: 1rem;
+}
+
+.eventos-modal-body .eventos-field:last-child {
+    margin-bottom: 0;
+}
+
+.eventos-modal-body label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.eventos-modal-body input,
+.eventos-modal-body select,
+.eventos-modal-body textarea {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+.eventos-modal-body input:focus,
+.eventos-modal-body select:focus,
+.eventos-modal-body textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.eventos-modal-body textarea {
+    resize: vertical;
+    min-height: 4.5rem;
+}
+
+.eventos-form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+@media (max-width: 520px) {
+    .eventos-form-row-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.eventos-modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+    flex-shrink: 0;
+}
+
+.eventos-modal-footer .btn {
+    min-width: 6.5rem;
+    justify-content: center;
+}
+
+/* Larguras */
+.eventos-modal-overlay.eventos-modal-wide .eventos-modal-panel {
+    max-width: 36rem;
+}
+
+.eventos-modal-overlay.eventos-modal-detalhes .eventos-modal-panel {
+    max-width: 32rem;
+}
+
+/* Lista de eventos do dia (dentro do modal) */
+.eventos-lista-dia {
+    max-height: min(50vh, 420px);
+    overflow-y: auto;
+    margin: -0.25rem;
+    padding: 0.25rem;
+}
+
+.eventos-modal-body .evento-item-dia {
+    margin-bottom: 0.75rem;
+}
+
+.eventos-modal-body .evento-item-dia:last-child {
+    margin-bottom: 0;
+}
+
+.eventos-badge {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.eventos-badge--pastoral {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.eventos-badge--geral {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* Detalhes do evento */
+.eventos-detalhe-bloco {
+    margin: 0;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #334155;
+}
+
+.eventos-detalhe-bloco:last-of-type {
+    border-bottom: none;
+}
+
+.eventos-detalhe-bloco strong {
+    color: #0f172a;
+    font-weight: 600;
+    margin-right: 0.35rem;
+}
+
+.eventos-detalhe-desc {
+    margin: 0.35rem 0 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.eventos-detalhe-ajuda {
+    margin: 0.75rem 0 0;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+/* Autocomplete — posição final (top/left/width) é definida em JS (fixed), para não ser cortado pelo painel */
+.autocomplete-wrapper {
+    position: relative;
+    width: 100%;
+    z-index: 1;
+}
+
+.eventos-modal-body .autocomplete-dropdown {
+    display: none;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    z-index: 10200;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: #fff;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    max-height: 220px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+    box-sizing: border-box;
+}
+
+.eventos-modal-body .autocomplete-dropdown .autocomplete-empty-msg {
+    padding: 0.75rem 0.85rem;
+    font-size: 0.875rem;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+/* Itens são <button>: reset completo para lista vertical (evita estilo de .btn global) */
+.eventos-modal-body button.autocomplete-item {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0.65rem 0.85rem;
+    text-align: left;
+    font: inherit;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #334155;
+    cursor: pointer;
+    border: none;
+    border-radius: 0;
+    background: #fff;
+    border-bottom: 1px solid #f1f5f9;
+    transition: background 0.15s ease;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.eventos-modal-body button.autocomplete-item:first-of-type {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.eventos-modal-body button.autocomplete-item:last-of-type {
+    border-bottom: none;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.eventos-modal-body button.autocomplete-item:hover,
+.eventos-modal-body button.autocomplete-item:focus-visible {
+    background: #f8fafc;
+    outline: none;
+}
+
+.eventos-modal-body button.autocomplete-item strong {
+    display: block;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    color: #1e293b;
+}
+
+.eventos-modal-footer .btn + .btn {
+    margin-left: 0;
+}

@@ -1,0 +1,105 @@
+/**
+ * Analytics BI — estilos do módulo Obras
+ */
+
+.analytics-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.kpi-card {
+    border-radius: var(--ob-radius, 14px);
+    padding: 1.35rem 1.5rem;
+    color: #fff;
+    box-shadow: var(--ob-shadow, 0 8px 24px rgba(15, 23, 42, 0.08));
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--ob-shadow-lg, 0 12px 40px rgba(15, 23, 42, 0.12));
+}
+
+.kpi-value {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.35rem;
+    line-height: 1.1;
+}
+
+.kpi-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    opacity: 0.92;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.chart-container {
+    background: var(--ob-card, #fff);
+    border-radius: var(--ob-radius, 14px);
+    padding: 1.35rem 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--ob-shadow);
+    border: 1px solid var(--ob-border, #e2e8f0);
+}
+
+.chart-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ob-text, #0f172a);
+    margin-bottom: 1.25rem;
+    text-align: center;
+    letter-spacing: -0.02em;
+}
+
+.chart-wrapper {
+    position: relative;
+    height: 400px;
+    margin: 0.5rem 0;
+}
+
+.chart-wrapper.small { height: 300px; }
+.chart-wrapper.large { height: 500px; }
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.gradient-primary {
+    background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+}
+
+.gradient-success {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+.gradient-warning {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+.gradient-danger {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+.gradient-info {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+}

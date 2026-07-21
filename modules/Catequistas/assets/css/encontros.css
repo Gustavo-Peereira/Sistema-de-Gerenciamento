@@ -1,0 +1,1845 @@
+/* Encontros Catequistas - Estilos */
+
+/* Botão hambúrguer mobile - Global */
+.btn-mobile-menu {
+    display: none;
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    color: var(--text-light);
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.btn-mobile-menu:hover {
+    background: rgba(247, 230, 180, 0.1);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-mobile-menu:active {
+    transform: scale(0.95);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Overlay para fechar sidebar em mobile */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1999;
+    backdrop-filter: blur(2px);
+}
+
+@media (max-width: 768px) {
+    .btn-mobile-menu {
+        display: flex !important;
+    }
+    
+    .sidebar-overlay.active {
+        display: block;
+    }
+    
+    .sidebar {
+        transform: translateX(-100%);
+        width: 280px;
+        z-index: 2000;
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+    }
+    
+    .sidebar.sidebar-open {
+        transform: translateX(0);
+    }
+    
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+}
+
+/* ============================================
+   FILTROS PRINCIPAIS
+   ============================================ */
+
+.filtros-principais {
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.filtros-container {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.filtro-btn-principal {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-light);
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.filtro-btn-principal:hover {
+    background: rgba(247, 230, 180, 0.1);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(247, 230, 180, 0.2);
+}
+
+.filtro-btn-principal.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #000;
+    box-shadow: 0 4px 15px rgba(247, 230, 180, 0.3);
+}
+
+.filtro-btn-principal.active:hover {
+    background: #e6d5a3;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(247, 230, 180, 0.4);
+}
+
+.filtro-btn-principal i {
+    font-size: 16px;
+}
+
+/* Sub-filtros para Domingo */
+.filtros-sub-container {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-left: 10px;
+    border-left: 3px solid var(--primary-color);
+    margin-left: 5px;
+}
+
+.filtro-btn-sub {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filtro-btn-sub:hover {
+    background: rgba(247, 230, 180, 0.08);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: translateY(-1px);
+}
+
+.filtro-btn-sub.active {
+    background: rgba(247, 230, 180, 0.15);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* Badge de turma nos encontros */
+.turma-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: rgba(247, 230, 180, 0.2);
+    color: var(--primary-color);
+    border: 1px solid rgba(247, 230, 180, 0.3);
+    height: fit-content;
+    white-space: nowrap;
+    flex-shrink: 0;
+    line-height: 1.4;
+}
+
+/* Filtro de Turma */
+.filtro-turma {
+    margin-bottom: 25px;
+    padding: 0 5px;
+}
+
+.filtro-links {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.filtro-link {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+}
+
+.filtro-link:hover {
+    color: var(--primary-color);
+    background: rgba(247, 230, 180, 0.05);
+    text-decoration: none;
+}
+
+.filtro-link.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+    background: rgba(247, 230, 180, 0.1);
+}
+
+.filtro-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--primary-color);
+    border-radius: 1px;
+}
+
+/* Abas de Navegação */
+.tabs-navigation {
+    display: flex;
+    gap: 0;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tab-button {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 15px 25px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tab-button:hover {
+    color: var(--primary-color);
+    background: rgba(247, 230, 180, 0.05);
+}
+
+.tab-button.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+    background: rgba(247, 230, 180, 0.1);
+}
+
+.tab-button i {
+    font-size: 16px;
+}
+
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    background: rgba(247, 230, 180, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    font-size: 20px;
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-value {
+    color: var(--text-light);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+/* Container de Encontros */
+.encontros-container {
+    background: transparent;
+}
+
+.mes-header {
+    margin: 40px 0 20px 0;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.mes-header h2 {
+    color: var(--primary-color);
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+/* Item de Encontro */
+.encontro-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    min-width: 0;
+    width: 100%;
+}
+
+.encontro-item:hover {
+    background: rgba(247, 230, 180, 0.03);
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: 8px;
+}
+
+.encontro-item.sem-encontro {
+    opacity: 0.4;
+}
+
+.encontro-item.sem-encontro:hover {
+    opacity: 0.6;
+}
+
+.encontro-data {
+    min-width: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.encontro-data .dia {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1;
+}
+
+.encontro-data .data-completa {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.encontro-conteudo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    width: 100%;
+    overflow: visible;
+}
+
+.encontro-tema {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    overflow: visible;
+}
+
+.encontro-tema h3 {
+    color: var(--text-light);
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    max-width: 100%;
+    width: 100%;
+}
+
+.encontro-catequistas {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.catequista-tag {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.2s ease;
+    line-height: 1.4;
+    white-space: nowrap;
+    height: fit-content;
+}
+
+.catequista-tag:hover {
+    transform: scale(1.05);
+}
+
+.sem-catequista {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-style: italic;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1.4;
+}
+
+.turma-section-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.turma-section-wrapper:last-child {
+    margin-bottom: 0;
+}
+
+.turma-catequistas {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex: 1;
+    min-width: 0;
+}
+
+.turma-label {
+    color: var(--primary-color);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 8px;
+}
+
+.encontro-acoes {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+    align-items: flex-start;
+    padding-top: 2px;
+}
+
+/* ============================================
+   MENSAGENS DE ALERTA
+   ============================================ */
+
+/* Mensagens de Alerta na Página */
+.alert {
+    padding: 16px 24px;
+    margin: 20px 0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    animation: slideDown 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.alert.alert-success {
+    background: rgba(76, 175, 80, 0.15);
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    color: #4caf50;
+}
+
+.alert.alert-error {
+    background: rgba(231, 76, 60, 0.15);
+    border: 1px solid rgba(231, 76, 60, 0.3);
+    color: #e74c3c;
+}
+
+.alert i {
+    font-size: 18px;
+}
+
+/* Mensagens de Alerta no Modal */
+.alert-modal {
+    padding: 16px 30px;
+    margin: 0 30px 20px 30px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    animation: slideDown 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.alert-modal.alert-success {
+    background: rgba(76, 175, 80, 0.15);
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    color: #4caf50;
+}
+
+.alert-modal.alert-error {
+    background: rgba(231, 76, 60, 0.15);
+    border: 1px solid rgba(231, 76, 60, 0.3);
+    color: #e74c3c;
+}
+
+.alert-modal i {
+    font-size: 16px;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.btn-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.btn-icon:hover {
+    background: var(--primary-color);
+    color: #000;
+    border-color: var(--primary-color);
+}
+
+.btn-icon.btn-danger {
+    color: #e74c3c;
+    border-color: rgba(231, 76, 60, 0.3);
+}
+
+.btn-icon.btn-danger:hover:not(.disabled) {
+    background: rgba(231, 76, 60, 0.1);
+    border-color: #e74c3c;
+    color: #e74c3c;
+}
+
+.btn-icon.btn-danger.disabled {
+    background: rgba(100, 100, 100, 0.1);
+    color: #666;
+    border-color: rgba(100, 100, 100, 0.3);
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.btn-icon.btn-danger.disabled:hover {
+    background: rgba(100, 100, 100, 0.1);
+    color: #666;
+    border-color: rgba(100, 100, 100, 0.3);
+    transform: none;
+}
+
+/* Botões de gerenciar catequistas */
+.btn-manage {
+    width: auto;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    gap: 6px;
+    margin: 4px;
+}
+
+.btn-manage:hover {
+    background: var(--primary-color);
+    color: #000;
+    border-color: var(--primary-color);
+    transform: translateY(-1px);
+}
+
+/* Ações dos catequistas */
+.catequistas-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+/* Botões de turmas no modal de editar */
+.turmas-actions {
+    margin-bottom: 25px;
+    padding: 20px;
+    background: rgba(247, 230, 180, 0.05);
+    border-radius: 12px;
+    border: 1px solid rgba(247, 230, 180, 0.1);
+}
+
+.turmas-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-turma {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, var(--primary-color), #d4af37);
+    color: #000;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(247, 230, 180, 0.3);
+    flex: 1;
+    min-width: 200px;
+    justify-content: center;
+}
+
+.btn-turma:hover {
+    background: linear-gradient(135deg, #d4af37, var(--primary-color));
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(247, 230, 180, 0.4);
+}
+
+.btn-turma:active {
+    transform: translateY(0) scale(1);
+}
+
+.btn-turma i {
+    font-size: 16px;
+}
+
+.btn-turma span {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+    animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        backdrop-filter: blur(0px);
+    }
+    to {
+        opacity: 1;
+        backdrop-filter: blur(5px);
+    }
+}
+
+.modal-content {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid rgba(247, 230, 180, 0.2);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 750px;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-header {
+    padding: 30px 35px 25px;
+    border-bottom: 1px solid rgba(247, 230, 180, 0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(247, 230, 180, 0.05);
+}
+
+.modal-header h2 {
+    color: var(--text-light);
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.modal-header.modal-header-danger {
+    border-bottom-color: rgba(231, 76, 60, 0.3);
+    background: rgba(231, 76, 60, 0.05);
+}
+
+.modal-header.modal-header-danger h2 {
+    color: #e74c3c;
+}
+
+/* Modal de exclusão específico */
+#modalExclusaoEncontro .modal-content {
+    max-width: 500px;
+    width: 90%;
+    animation: modalSlideIn 0.3s ease;
+}
+
+#modalExclusaoEncontro .confirmacao-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+#modalExclusaoEncontro .confirmacao-icon {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(231, 76, 60, 0.1);
+    border-radius: 50%;
+    border: 2px solid rgba(231, 76, 60, 0.3);
+}
+
+#modalExclusaoEncontro .confirmacao-icon i {
+    font-size: 24px;
+    color: #e74c3c;
+}
+
+#modalExclusaoEncontro .confirmacao-text {
+    flex: 1;
+}
+
+#modalExclusaoEncontro .confirmacao-text h3 {
+    color: var(--text-light);
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+    line-height: 1.4;
+}
+
+#modalExclusaoEncontro .confirmacao-text p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin: 0 0 15px 0;
+    line-height: 1.5;
+}
+
+#modalExclusaoEncontro .confirmacao-text ul {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#modalExclusaoEncontro .confirmacao-text li {
+    margin-bottom: 5px;
+}
+
+#modalExclusaoEncontro .confirmacao-text strong {
+    color: #e74c3c;
+    font-weight: 600;
+}
+
+/* Botões do modal de exclusão */
+#modalExclusaoEncontro .modal-footer {
+    padding: 25px 30px 30px;
+    border-top: 1px solid rgba(231, 76, 60, 0.2);
+    background: rgba(231, 76, 60, 0.02);
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+}
+
+#modalExclusaoEncontro .btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-light);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+#modalExclusaoEncontro .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+#modalExclusaoEncontro .btn-danger {
+    background: #e74c3c;
+    color: white;
+    border: 1px solid #c0392b;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#modalExclusaoEncontro .btn-danger:hover {
+    background: #c0392b;
+    border-color: #a93226;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
+#modalExclusaoEncontro .btn-danger:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(231, 76, 60, 0.3);
+}
+
+.btn-close {
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.btn-close:hover {
+    background: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+    border-color: rgba(231, 76, 60, 0.3);
+}
+
+.modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px 35px;
+}
+
+.form-section {
+    margin-bottom: 35px;
+}
+
+.form-section h3 {
+    color: var(--text-light);
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 25px 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba(247, 230, 180, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-section h3::before {
+    content: '';
+    width: 4px;
+    height: 20px;
+    background: var(--primary-color);
+    border-radius: 2px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    color: var(--text-light);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    display: block;
+    letter-spacing: 0.3px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 15px 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: var(--text-light);
+    font-size: 15px;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.form-group select {
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 46px;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--primary-color) 50%),
+        linear-gradient(135deg, var(--primary-color) 50%, transparent 50%);
+    background-position:
+        calc(100% - 22px) 50%,
+        calc(100% - 14px) 50%;
+    background-size: 8px 8px, 8px 8px;
+    background-repeat: no-repeat;
+}
+
+.form-group select option {
+    background: var(--bg-card);
+    color: var(--text-light);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: rgba(247, 230, 180, 0.08);
+    box-shadow: 0 0 0 3px rgba(247, 230, 180, 0.1);
+    transform: translateY(-1px);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    cursor: pointer;
+    font-size: 15px;
+    color: var(--text-light);
+    transition: all 0.3s ease;
+}
+
+.checkbox-group label:hover {
+    color: var(--primary-color);
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--primary-color);
+    cursor: pointer;
+}
+
+/* Catequistas Container - Melhorado */
+.catequistas-container {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(247, 230, 180, 0.15);
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 15px;
+}
+
+#catequistas-lista {
+    margin-bottom: 20px;
+}
+
+.catequista-input-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.catequista-input-group:hover {
+    background: rgba(247, 230, 180, 0.05);
+    border-color: rgba(247, 230, 180, 0.2);
+}
+
+.catequista-input-group input {
+    flex: 1;
+    padding: 12px 15px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: var(--text-light);
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.catequista-input-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: rgba(247, 230, 180, 0.05);
+}
+
+.catequista-input-group input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Container da cor e botão de excluir cor */
+.cor-picker-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.cor-picker {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    transform: scale(1);
+    flex-shrink: 0;
+    z-index: 1;
+    pointer-events: auto;
+}
+
+.cor-picker:hover {
+    border-color: var(--primary-color);
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(247, 230, 180, 0.2);
+}
+
+.cor-picker:active {
+    transform: scale(0.95);
+}
+
+/* Botão para remover/resetar a cor */
+.btn-remove-cor {
+    width: 32px;
+    height: 32px;
+    background: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+    border: 1px solid rgba(231, 76, 60, 0.3);
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-size: 12px;
+    flex-shrink: 0;
+    padding: 0;
+    z-index: 2;
+    pointer-events: auto;
+}
+
+.btn-remove-cor:hover {
+    background: rgba(231, 76, 60, 0.2);
+    border-color: rgba(231, 76, 60, 0.5);
+    transform: scale(1.1);
+}
+
+.btn-remove-cor:active {
+    transform: scale(0.95);
+}
+
+.btn-remove-catequista {
+    width: 40px;
+    height: 40px;
+    background: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+    border: 1px solid rgba(231, 76, 60, 0.3);
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.btn-remove-catequista:hover {
+    background: rgba(231, 76, 60, 0.2);
+    border-color: rgba(231, 76, 60, 0.5);
+    transform: scale(1.05);
+}
+
+.btn-remove-catequista:active {
+    transform: scale(0.95);
+}
+
+.btn-add-catequista {
+    background: var(--primary-color);
+    color: #000;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    width: 100%;
+    justify-content: center;
+}
+
+.btn-add-catequista:hover {
+    background: #e6d5a3;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(247, 230, 180, 0.3);
+}
+
+/* Dropdown de Cores */
+.cor-dropdown {
+    position: fixed;
+    z-index: 9999;
+    animation: fadeInDown 0.3s ease;
+}
+
+.cor-dropdown-content {
+    background: var(--bg-card);
+    border: 1px solid rgba(247, 230, 180, 0.2);
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    min-width: 200px;
+}
+
+.cor-option {
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.cor-option:hover {
+    border-color: var(--primary-color);
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.cor-option:active {
+    transform: scale(0.95);
+}
+
+.cor-option::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.cor-option:hover::after {
+    opacity: 1;
+}
+
+/* Animação do dropdown */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Catequistas Disponíveis */
+.catequistas-disponiveis,
+.cores-disponiveis {
+    margin-bottom: 30px;
+}
+
+.catequistas-disponiveis h3,
+.cores-disponiveis h3 {
+    color: var(--text-light);
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 15px 0;
+}
+
+.catequista-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.cores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+    gap: 10px;
+    max-width: 300px;
+}
+
+.cor-item {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cor-item:hover {
+    border-color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.modal-footer {
+    padding: 25px 35px 30px;
+    border-top: 1px solid rgba(247, 230, 180, 0.15);
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    background: rgba(247, 230, 180, 0.03);
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 15px 28px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: #000;
+}
+
+.btn-primary:hover {
+    background: #e6d5a3;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(247, 230, 180, 0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-light);
+    border-color: rgba(247, 230, 180, 0.3);
+}
+
+.btn-danger {
+    background: #e74c3c;
+    color: #fff;
+    border: 1px solid #e74c3c;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+    border-color: #c0392b;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(231, 76, 60, 0.3);
+}
+
+.btn-danger:active {
+    transform: translateY(0);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .filtros-container {
+        flex-direction: column;
+    }
+    
+    .filtro-btn-principal {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .filtros-sub-container {
+        flex-direction: column;
+        width: 100%;
+        padding-left: 0;
+        border-left: none;
+        border-top: 3px solid var(--primary-color);
+        margin-left: 0;
+        padding-top: 10px;
+    }
+    
+    .filtro-btn-sub {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .filtro-links {
+        flex-direction: column;
+        border-bottom: none;
+    }
+    
+    .filtro-link {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 0;
+        text-align: left;
+    }
+    
+    .filtro-link:first-child {
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+    }
+    
+    .filtro-link:last-child {
+        border-bottom-left-radius: 8px;
+        border-bottom-right-radius: 8px;
+        border-bottom: none;
+    }
+    
+    .filtro-link.active::after {
+        display: none;
+    }
+    
+    .filtro-link.active {
+        background: rgba(247, 230, 180, 0.15);
+        border-left: 3px solid var(--primary-color);
+    }
+    
+    .stats-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .encontro-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .encontro-data {
+        flex-direction: row;
+        min-width: auto;
+    }
+    
+    .encontro-data .dia {
+        font-size: 20px;
+        margin-right: 10px;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 20px;
+        max-width: none;
+    }
+    
+    .modal-header {
+        padding: 20px 25px 15px;
+    }
+    
+    .modal-body {
+        padding: 20px 25px;
+    }
+    
+    .modal-footer {
+        padding: 20px 25px 25px;
+        flex-direction: column;
+    }
+    
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .catequista-input-group {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+    
+    .cor-picker {
+        width: 100%;
+        height: 50px;
+    }
+    
+    .btn-remove-catequista {
+        width: 100%;
+        height: 45px;
+    }
+    
+    .cor-dropdown-content {
+        grid-template-columns: repeat(3, 1fr);
+        min-width: 150px;
+        padding: 10px;
+    }
+    
+    .cor-option {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* Botão de confirmação */
+.btn-check {
+    background: linear-gradient(135deg, #f7e6b4, #d4af37);
+    border: 2px solid #d4af37;
+    color: #000;
+    transition: all 0.3s ease;
+}
+
+.btn-check:hover {
+    background: linear-gradient(135deg, #d4af37, #b8941f);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+}
+
+.btn-check.concluido {
+    background: linear-gradient(135deg, #4caf50, #2e7d32);
+    border-color: #2e7d32;
+    color: #fff;
+}
+
+.btn-check.concluido:hover {
+    background: linear-gradient(135deg, #2e7d32, #1b5e20);
+}
+
+/* Modal de confirmação */
+.modal-small {
+    max-width: 500px;
+}
+
+.confirmacao-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: rgba(247, 230, 180, 0.1);
+    border-radius: 15px;
+    border: 1px solid rgba(247, 230, 180, 0.2);
+}
+
+.confirmacao-icon {
+    font-size: 48px;
+    color: #f7e6b4;
+    flex-shrink: 0;
+}
+
+.confirmacao-text h3 {
+    margin: 0 0 10px 0;
+    color: #f7e6b4;
+    font-size: 18px;
+}
+
+.confirmacao-text p {
+    margin: 0;
+    color: #b0b0b0;
+    font-size: 14px;
+}
+
+/* Responsividade para o modal de confirmação */
+@media (max-width: 768px) {
+    .modal-small {
+        max-width: 90%;
+        margin: 20px auto;
+    }
+    
+    .confirmacao-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .confirmacao-icon {
+        font-size: 36px;
+    }
+}
+
+/* Catequistas Pré-definidos */
+.catequistas-predefinidos {
+    margin-bottom: 25px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.catequistas-predefinidos h4 {
+    margin: 0 0 15px 0;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.grupos-catequistas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn-grupo-catequista {
+    border: none;
+    color: #000;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-grupo-catequista:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    opacity: 0.9;
+}
+
+.btn-grupo-catequista:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsividade para grupos de catequistas */
+@media (max-width: 768px) {
+    .grupos-catequistas {
+        flex-direction: column;
+    }
+    
+    .btn-grupo-catequista {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Seções de Turma no Modal Principal */
+.turma-section-container {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.turma-section-container h4 {
+    color: var(--primary-color);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.turma-section-container h4 i {
+    color: var(--primary-color);
+}
+
+.turma-section-container .catequistas-predefinidos {
+    margin-bottom: 15px;
+}
+
+.turma-section-container .catequistas-predefinidos label {
+    color: var(--text-secondary);
+    font-size: 13px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.turma-section-container:last-child {
+    margin-bottom: 0;
+}
+
+/* Ajustes para os grupos de catequistas dentro das seções */
+.turma-section-container .grupos-catequistas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.turma-section-container .btn-grupo-catequista {
+    font-size: 13px;
+    padding: 8px 14px;
+}
+
+/* Estilos para os itens de catequistas individuais */
+.catequista-item {
+    margin-bottom: 12px;
+    width: 100%;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.catequista-input-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 10px 12px;
+    transition: all 0.3s ease;
+}
+
+.catequista-input-group:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(247, 230, 180, 0.3);
+}
+
+.catequista-input-group .catequista-nome {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background 0.3s ease;
+}
+
+.catequista-input-group .catequista-nome:focus {
+    background: rgba(255, 255, 255, 0.05);
+    outline: none;
+}
+
+.catequista-input-group .catequista-nome::placeholder {
+    color: var(--text-muted);
+}
+
+/* Container e preview de cor */
+.catequista-cor-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.catequista-cor-container .cor-picker-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.catequista-cor-preview {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 1;
+    pointer-events: auto;
+}
+
+.catequista-cor-preview:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.catequista-cor-preview:active {
+    transform: scale(0.95);
+}
+
+.catequista-cor-preview::before {
+    content: '🎨';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 18px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.catequista-cor-preview:hover::before {
+    opacity: 0.5;
+}
+
+/* Botão de remover catequista */
+.btn-remover-catequista {
+    background: rgba(239, 83, 80, 0.1);
+    border: 1px solid rgba(239, 83, 80, 0.3);
+    color: #ef5350;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.btn-remover-catequista:hover {
+    background: rgba(239, 83, 80, 0.2);
+    border-color: rgba(239, 83, 80, 0.5);
+    transform: scale(1.1);
+}
+
+.btn-remover-catequista:active {
+    transform: scale(0.95);
+}
+
+.btn-remover-catequista i {
+    font-size: 14px;
+}

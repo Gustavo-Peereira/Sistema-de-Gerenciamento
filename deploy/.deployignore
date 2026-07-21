@@ -1,0 +1,30 @@
+﻿# Exclusoes de deploy — Gerencial Paroq
+# Usar com rsync --exclude-from=deploy/.deployignore, FTP manual, ou scripts de publicacao.
+# Ver tambem: docs/RUNBOOK_DEPLOY.md
+
+# Copias locais / rascunhos de modulos
+projetos-modulos/
+
+# Scripts de debug e diagnostico (qualquer pasta)
+**/debug_*.php
+**/diagnostico*.php
+
+# Dependencias Composer do modulo Obras (reinstalar em prod se necessario)
+modules/obras/vendor/
+
+# Segredos e controle de versao
+.env
+.env.*
+.git/
+.gitignore
+
+# Apache — NAO publicar .htaccess na raiz (Locaweb: Error 500). Ver deploy/htaccess.security
+.htaccess
+
+# Ambiente de desenvolvimento (recomendado)
+.cursor/
+.vscode/
+node_modules/
+
+# Diagnostico local (opcional subir ping.php e health.php em prod)
+# ping.php e health.php devem ser enviados manualmente para teste pos-deploy

@@ -1,0 +1,578 @@
+/* ============================================
+   VENDAS MOBILE - PDV (layout duas colunas)
+   ============================================ */
+
+.vendas-pdv {
+    padding: 1rem 1.25rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.vendas-pdv-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    align-items: start;
+}
+
+@media (min-width: 992px) {
+    .vendas-pdv-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+        gap: 1.5rem;
+    }
+}
+
+/* ---- Coluna produtos ---- */
+.pdv-produtos-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    min-width: 0;
+}
+
+.pdv-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.pdv-categorias-scroll {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.categoria-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1rem;
+    border: none;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--cafe-dark, #002930);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 41, 48, 0.08);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.categoria-chip:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 41, 48, 0.12);
+}
+
+.categoria-chip.active {
+    background: linear-gradient(135deg, var(--cafe-brown, #ac4a00) 0%, var(--cafe-brown-dark, #8a3c00) 100%);
+    color: #fff;
+}
+
+.categoria-chip .chip-badge {
+    background: rgba(255, 255, 255, 0.22);
+    color: inherit;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 500;
+}
+
+.categoria-chip:not(.active) .chip-badge {
+    background: rgba(0, 41, 48, 0.08);
+    color: #666;
+}
+
+.btn-limpar-toolbar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: #fff;
+    color: #6c757d;
+    box-shadow: 0 2px 8px rgba(0, 41, 48, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-limpar-toolbar:hover {
+    color: #dc3545;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.15);
+}
+
+.pdv-view-toggle {
+    display: inline-flex;
+    background: #fff;
+    border-radius: 999px;
+    padding: 4px;
+    box-shadow: 0 2px 8px rgba(0, 41, 48, 0.06);
+    width: fit-content;
+}
+
+.view-btn {
+    border: none;
+    background: transparent;
+    color: #666;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.view-btn.active {
+    background: linear-gradient(135deg, var(--cafe-brown, #ac4a00) 0%, var(--cafe-brown-dark, #8a3c00) 100%);
+    color: #fff;
+}
+
+.pdv-produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 0.85rem;
+}
+
+.pdv-produtos-grid.modo-imagens {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+}
+
+.produto-card-pdv {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1rem 0.9rem;
+    box-shadow: 0 2px 12px rgba(0, 41, 48, 0.07);
+    display: flex;
+    flex-direction: column;
+    min-height: 168px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.produto-card-pdv:hover {
+    box-shadow: 0 6px 20px rgba(0, 41, 48, 0.1);
+    transform: translateY(-2px);
+}
+
+.produto-card-pdv.tem-quantidade {
+    border-color: var(--cafe-brown, #ac4a00);
+    background: linear-gradient(180deg, #fff 0%, rgba(248, 240, 175, 0.2) 100%);
+}
+
+.produto-card-pdv .produto-thumb {
+    display: none;
+    width: 100%;
+    height: 90px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f5f1e8 0%, #ebe4d4 100%);
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.65rem;
+    color: var(--cafe-brown, #ac4a00);
+    font-size: 2rem;
+}
+
+.pdv-produtos-grid.modo-imagens .produto-thumb {
+    display: flex;
+}
+
+.produto-card-pdv .produto-nome {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--cafe-dark, #002930);
+    line-height: 1.3;
+    margin-bottom: 0.35rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.produto-card-pdv .produto-preco {
+    color: var(--cafe-brown, #ac4a00);
+    font-weight: 800;
+    font-size: 1.2rem;
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.3px;
+}
+
+.produto-card-pdv .produto-estoque {
+    font-size: 0.72rem;
+    color: #888;
+    margin-bottom: 0.65rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.produto-card-pdv .produto-estoque::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4caf50;
+    flex-shrink: 0;
+}
+
+.produto-card-pdv .quantidade-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-top: auto;
+    width: 100%;
+}
+
+.produto-card-pdv .btn-quantidade {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: var(--cafe-brown, #ac4a00);
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.produto-card-pdv .btn-quantidade:hover {
+    transform: scale(1.08);
+}
+
+.produto-card-pdv .quantidade-input {
+    width: 42px;
+    height: 34px;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    background: #fafafa;
+    color: var(--cafe-dark, #002930);
+}
+
+.produto-card-pdv .quantidade-input.tem-valor {
+    border-color: var(--cafe-brown, #ac4a00);
+    background: rgba(248, 240, 175, 0.35);
+    color: var(--cafe-brown, #ac4a00);
+}
+
+.produto-card-pdv .quantidade-controls,
+.produto-card-pdv .quantidade-input,
+.produto-card-pdv button {
+    cursor: auto;
+}
+
+/* ---- Coluna checkout ---- */
+.pdv-checkout-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: sticky;
+    top: 90px;
+}
+
+.pdv-total-header {
+    text-align: right;
+    padding-right: 0.25rem;
+}
+
+.pdv-total-header .total-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--cafe-dark, #002930);
+    margin-bottom: 0.15rem;
+}
+
+.pdv-total-header .total-valor {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--cafe-dark, #002930);
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+}
+
+.pdv-checkout-panels {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 576px) {
+    .pdv-checkout-panels {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.pdv-panel {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 14px rgba(0, 41, 48, 0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 220px;
+}
+
+.pdv-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--cafe-dark, #002930);
+    border-bottom: 1px solid #f0ebe0;
+}
+
+.pdv-panel-header i {
+    color: var(--cafe-brown, #ac4a00);
+    font-size: 1rem;
+}
+
+.pdv-panel-header .panel-badge {
+    margin-left: auto;
+    background: var(--cafe-brown, #ac4a00);
+    color: #fff;
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.pdv-panel-body {
+    padding: 0.85rem 1rem;
+    flex: 1;
+    overflow-y: auto;
+    max-height: 280px;
+}
+
+.pdv-carrinho-vazio {
+    color: #999;
+    font-size: 0.88rem;
+    text-align: center;
+    padding: 2rem 0.5rem;
+    margin: 0;
+}
+
+.carrinho-item-pdv {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid #f0ebe0;
+    font-size: 0.88rem;
+}
+
+.carrinho-item-pdv:last-child {
+    border-bottom: none;
+}
+
+.carrinho-item-pdv .item-nome {
+    font-weight: 600;
+    color: var(--cafe-dark, #002930);
+    line-height: 1.3;
+}
+
+.carrinho-item-pdv .item-detalhe {
+    font-size: 0.78rem;
+    color: #888;
+    margin-top: 0.15rem;
+}
+
+.carrinho-item-pdv .item-total {
+    font-weight: 700;
+    color: var(--cafe-brown, #ac4a00);
+    white-space: nowrap;
+}
+
+/* Pagamento */
+.pdv-pagamento-panel .pdv-panel-body {
+    max-height: none;
+}
+
+.payment-section-title {
+    display: none;
+}
+
+.payment-types {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.55rem;
+}
+
+.btn-payment {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 0.4rem;
+    border: 1.5px solid #e8e4da;
+    border-radius: 12px;
+    background: #fff;
+    color: #555;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 72px;
+}
+
+.btn-payment i {
+    font-size: 1.35rem;
+    margin-bottom: 0.35rem;
+    color: #4a6fa5;
+}
+
+.btn-payment:hover {
+    border-color: var(--cafe-brown, #ac4a00);
+    background: rgba(248, 240, 175, 0.25);
+}
+
+.btn-payment.active {
+    border-color: var(--cafe-brown, #ac4a00);
+    background: rgba(172, 74, 0, 0.08);
+    color: var(--cafe-brown, #ac4a00);
+    box-shadow: 0 0 0 2px rgba(172, 74, 0, 0.15);
+}
+
+.btn-payment.active i {
+    color: var(--cafe-brown, #ac4a00);
+}
+
+#observacao-cortesia-container {
+    margin-top: 0.75rem;
+}
+
+#observacao-cortesia-container .form-label {
+    font-size: 0.82rem;
+    color: var(--cafe-brown, #ac4a00);
+}
+
+#observacao-cortesia {
+    border-radius: 10px;
+    border: 1.5px solid #e0e0e0;
+    font-size: 0.88rem;
+}
+
+/* Finalizar */
+#btn-finalizar {
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #fff;
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    box-shadow: 0 4px 14px rgba(40, 167, 69, 0.25);
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+#btn-finalizar:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.35);
+}
+
+#btn-finalizar:disabled {
+    background: #d5d5d5;
+    color: #888;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+#finalizar-msg {
+    text-align: center;
+    font-size: 0.82rem;
+    color: #888;
+}
+
+/* Base página */
+body.vendas-mobile-page {
+    background: #f5f1e9 !important;
+}
+
+body.vendas-mobile-page .main-wrapper {
+    padding-top: 0 !important;
+}
+
+body.vendas-mobile-page .bottom-bar,
+body.vendas-mobile-page #carrinho,
+body.vendas-mobile-page .carrinho-overlay {
+    display: none !important;
+}
+
+/* Modais — backdrop atrás do conteúdo (navbar do café usa z-index ~1080) */
+body.vendas-mobile-page .modal-backdrop {
+    z-index: 1090 !important;
+}
+
+body.vendas-mobile-page #modalCaixaFechado,
+body.vendas-mobile-page #modalTroco {
+    z-index: 1100 !important;
+}
+
+#modalCaixaFechado .modal-content {
+    border: none;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+#modalTroco .modal-content {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 600px) {
+    .vendas-pdv {
+        padding: 0.75rem 0.65rem 1.5rem;
+    }
+
+    .pdv-produtos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+
+    .produto-card-pdv {
+        padding: 0.8rem 0.65rem;
+        min-height: 150px;
+    }
+
+    .produto-card-pdv .produto-preco {
+        font-size: 1.05rem;
+    }
+
+    .pdv-total-header .total-valor {
+        font-size: 1.65rem;
+    }
+
+    .pdv-checkout-col {
+        position: static;
+    }
+}

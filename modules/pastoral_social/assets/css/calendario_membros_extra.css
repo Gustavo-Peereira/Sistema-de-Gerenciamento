@@ -1,0 +1,51 @@
+/* Calendário — integração Membros + tema Pastoral Social */
+.pastoral-cal-form .form-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 0.25rem;
+    color: var(--ps-text, #0f172a);
+}
+
+.autocomplete-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.autocomplete-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1070;
+    background: var(--ps-card, #fff);
+    border: 1px solid var(--ps-border, #e2e8f0);
+    border-radius: 0 0 var(--ps-radius-sm, 10px) var(--ps-radius-sm, 10px);
+    max-height: 200px;
+    overflow-y: auto;
+    box-shadow: var(--ps-shadow, 0 8px 24px rgba(15, 23, 42, 0.08));
+}
+
+.autocomplete-item {
+    padding: 0.65rem 1rem;
+    cursor: pointer;
+    border-bottom: 1px solid var(--ps-border, #f0f0f0);
+}
+
+.autocomplete-item:hover {
+    background: var(--ps-primary-soft, rgba(13, 148, 136, 0.12));
+}
+
+.pastoral-membros-calendario-wrap .events-calendar .calendar-wrapper {
+    border-radius: var(--ps-radius-sm, 10px);
+}
+
+.pastoral-membros-calendario-wrap .calendar-header h3 {
+    font-family: var(--ps-font, inherit);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.pastoral-membros-calendario-wrap .event-dot.pastoral {
+    background: var(--ps-primary, #0d9488);
+}

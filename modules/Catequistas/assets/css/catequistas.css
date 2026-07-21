@@ -1,0 +1,443 @@
+/* Catequistas - Estilos */
+
+/* Container de Catequistas */
+.catequistas-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+    padding: 0 10px;
+}
+
+/* Card de Catequista */
+.catequista-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.catequista-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary-color);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.catequista-card:hover {
+    background: rgba(247, 230, 180, 0.08);
+    border-color: var(--primary-color);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(247, 230, 180, 0.2);
+}
+
+.catequista-card:hover::before {
+    opacity: 1;
+}
+
+/* Avatar do Catequista */
+.catequista-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 20px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    border: 3px solid rgba(255, 255, 255, 0.1);
+}
+
+.catequista-card:hover .catequista-avatar {
+    transform: scale(1.15) rotate(5deg);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* Informações do Catequista */
+.catequista-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.catequista-info h3 {
+    color: var(--text-light);
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+}
+
+.catequista-especialidade {
+    color: var(--primary-color);
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 18px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: rgba(247, 230, 180, 0.1);
+    padding: 6px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    border: 1px solid rgba(247, 230, 180, 0.2);
+}
+
+.catequista-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 4px 0;
+}
+
+.stat-item i {
+    width: 16px;
+    color: var(--primary-color);
+}
+
+/* Ações do Catequista */
+.catequista-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.catequista-card:hover .catequista-actions {
+    opacity: 1;
+}
+
+.btn-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.btn-icon:hover {
+    background: var(--primary-color);
+    color: #000;
+    border-color: var(--primary-color);
+}
+
+.btn-icon.btn-danger {
+    color: #e74c3c;
+    border-color: rgba(231, 76, 60, 0.3);
+}
+
+.btn-icon.btn-danger:hover {
+    background: rgba(231, 76, 60, 0.1);
+    border-color: #e74c3c;
+    color: #e74c3c;
+}
+
+/* Modal de Visualização */
+.catequista-detalhes {
+    padding: 30px 0;
+}
+
+/* Garantir que modais não se sobreponham */
+.modal {
+    z-index: 2000;
+}
+
+.modal:nth-of-type(2) {
+    z-index: 2001;
+}
+
+.catequista-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 35px;
+    padding: 25px;
+    background: rgba(247, 230, 180, 0.05);
+    border-radius: 15px;
+    border: 1px solid rgba(247, 230, 180, 0.1);
+}
+
+.catequista-avatar-grande {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 28px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 4px solid rgba(255, 255, 255, 0.2);
+}
+
+.catequista-info-principal h3 {
+    color: var(--text-light);
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+}
+
+.catequista-info-principal p {
+    color: var(--primary-color);
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.catequista-dados {
+    display: grid;
+    gap: 20px;
+}
+
+.dado-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dado-item label {
+    color: var(--primary-color);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.dado-item span,
+.dado-item p {
+    color: var(--text-light);
+    font-size: 16px;
+    margin: 0;
+}
+
+.cor-display {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cor-display::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--cor-atual);
+}
+
+/* Modal de Formulário */
+.cor-picker-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cor-picker-container input[type="color"] {
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: transparent;
+}
+
+.cor-picker-container input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.cor-picker-container input[type="color"]::-webkit-color-swatch {
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+}
+
+.cor-preview {
+    padding: 8px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: monospace;
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+/* Botão de Adicionar Catequista */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), #d4af37);
+    border: none;
+    color: #000;
+    padding: 15px 30px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(247, 230, 180, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #d4af37, var(--primary-color));
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(247, 230, 180, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0) scale(1);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .catequistas-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .catequista-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .catequista-actions {
+        flex-direction: row;
+        justify-content: center;
+        opacity: 1;
+    }
+    
+    .catequista-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .catequista-dados {
+        gap: 15px;
+    }
+    
+    .dado-item {
+        text-align: left;
+    }
+    
+    .cor-picker-container {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .catequista-card {
+        padding: 15px;
+    }
+    
+    .catequista-avatar {
+        width: 50px;
+        height: 50px;
+        font-size: 16px;
+    }
+    
+    .catequista-info h3 {
+        font-size: 16px;
+    }
+    
+    .catequista-especialidade {
+        font-size: 12px;
+    }
+    
+    .stat-item {
+        font-size: 12px;
+    }
+}
+
+/* Animações */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(247, 230, 180, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(247, 230, 180, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(247, 230, 180, 0);
+    }
+}
+
+.catequista-card {
+    animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    opacity: 0;
+}
+
+.catequista-card:nth-child(1) { animation-delay: 0.1s; }
+.catequista-card:nth-child(2) { animation-delay: 0.15s; }
+.catequista-card:nth-child(3) { animation-delay: 0.2s; }
+.catequista-card:nth-child(4) { animation-delay: 0.25s; }
+.catequista-card:nth-child(5) { animation-delay: 0.3s; }
+.catequista-card:nth-child(6) { animation-delay: 0.35s; }
+.catequista-card:nth-child(7) { animation-delay: 0.4s; }
+.catequista-card:nth-child(8) { animation-delay: 0.45s; }
+.catequista-card:nth-child(9) { animation-delay: 0.5s; }
+.catequista-card:nth-child(10) { animation-delay: 0.55s; }
+.catequista-card:nth-child(11) { animation-delay: 0.6s; }
+.catequista-card:nth-child(12) { animation-delay: 0.65s; }
+.catequista-card:nth-child(13) { animation-delay: 0.7s; }
+.catequista-card:nth-child(14) { animation-delay: 0.75s; }
+
+/* Efeito de pulse no hover */
+.catequista-card:hover {
+    animation: pulse 2s infinite;
+}

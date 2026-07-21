@@ -1,0 +1,62 @@
+# Configurações do Apache para o Sistema de Catequistas
+
+# Habilita o motor de reescrita
+<IfModule mod_rewrite.c>
+RewriteEngine On
+</IfModule>
+
+# Redireciona para HTTPS (descomente se tiver SSL)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Previne acesso direto aos arquivos de configuração
+<FilesMatch "^(database\.php|config\.php)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Previne listagem de diretórios
+Options -Indexes
+
+# Configurações de segurança
+<IfModule mod_headers.c>
+    # Previne clickjacking
+    Header set X-Frame-Options "SAMEORIGIN"
+    
+    # Previne MIME type sniffing
+    Header set X-Content-Type-Options "nosniff"
+    
+    # Ativa proteção XSS no navegador
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Configurações de cache
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # Imagens
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    
+    # CSS e JavaScript
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    
+    # Fontes
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# Compressão GZIP
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/json
+</IfModule>
+
+# Configurações de charset
+AddDefaultCharset UTF-8
+

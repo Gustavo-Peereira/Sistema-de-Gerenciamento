@@ -1,0 +1,12 @@
+# NAO usar na raiz do GerencialParoq em Locaweb/shared hosting — causa Error 500.
+# Evidencia: producao pspa.app.br (jun/2026) — site so funcionou apos remover .htaccess.
+#
+# Se precisar de regras de seguranca, copie SOMENTE apos ping.php funcionar e teste
+# linha a linha. Preferir bloqueios no painel da hospedagem.
+
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteRule ^projetos-modulos(/|$) - [F,L]
+#     RewriteRule ^debug_[^/]*\.php$ - [F,L,NC]
+#     RewriteRule ^diagnostico[^/]*\.php$ - [F,L,NC]
+# </IfModule>

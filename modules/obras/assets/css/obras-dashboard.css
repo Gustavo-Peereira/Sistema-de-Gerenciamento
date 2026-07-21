@@ -1,0 +1,100 @@
+/**
+ * Dashboard — estilos específicos de tabelas e layout
+ */
+
+.dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.dashboard-table {
+    width: 100%;
+    table-layout: fixed;
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.dashboard-table th,
+.dashboard-table td {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 0;
+    padding: 0.65rem 0.75rem !important;
+    vertical-align: middle !important;
+    line-height: 1.2 !important;
+    height: auto !important;
+}
+
+.dashboard-table th:first-child,
+.dashboard-table td:first-child { width: 25% !important; }
+
+.dashboard-table th:nth-child(2),
+.dashboard-table td:nth-child(2) { width: 15% !important; }
+
+.dashboard-table th:nth-child(3),
+.dashboard-table td:nth-child(3),
+.dashboard-table th:nth-child(4),
+.dashboard-table td:nth-child(4),
+.dashboard-table th:nth-child(5),
+.dashboard-table td:nth-child(5) {
+    width: 13% !important;
+    text-align: right !important;
+}
+
+.dashboard-table th:nth-child(6),
+.dashboard-table td:nth-child(6),
+.dashboard-table th:nth-child(7),
+.dashboard-table td:nth-child(7) {
+    width: 8% !important;
+    text-align: center !important;
+}
+
+.dashboard-table th:last-child,
+.dashboard-table td:last-child {
+    width: 5% !important;
+    text-align: center !important;
+    padding: 0.4rem !important;
+}
+
+.dashboard-table .btn-sm {
+    padding: 0.25rem 0.5rem !important;
+    line-height: 1.2 !important;
+}
+
+.dashboard-table .valor,
+.dashboard-table .data {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.85rem;
+}
+
+.dashboard-table td[title] {
+    cursor: help;
+}
+
+.dashboard-table thead th {
+    font-weight: 600;
+    background-color: #f8fafc;
+    border-bottom: 2px solid var(--ob-border, #e2e8f0);
+}
+
+.dashboard-table tbody tr:hover td {
+    background-color: rgba(234, 88, 12, 0.04);
+}
+
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 0;
+}
+
+.money-value {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.ob-panel__body .table-responsive {
+    border-radius: 0;
+}

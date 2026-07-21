@@ -1,0 +1,9 @@
+; Locaweb — copie para .user.ini SOMENTE se ping.php funcionar e precisar ajustar limites.
+; Se der Error 500 apos criar .user.ini, apague o arquivo.
+
+display_errors = Off
+log_errors = On
+memory_limit = 256M
+max_execution_time = 120
+upload_max_filesize = 32M
+post_max_size = 35M

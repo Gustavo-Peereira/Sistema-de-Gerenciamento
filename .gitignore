@@ -1,0 +1,28 @@
+# Variáveis de ambiente (credenciais) — NUNCA versionar
+.env
+
+# Dumps de banco com dados reais (usar apenas database/schema_completo_gerencialparoq.sql)
+gerencialparoq.sql
+*.sql.bak
+
+# Dependências
+/vendor/
+/node_modules/
+
+# Uploads e arquivos gerados em runtime (fotos, comprovantes, notas fiscais reais)
+/uploads/
+/modules/**/uploads/
+
+# Planilhas/exportações com dados reais de pessoas
+/modules/**/arquivosAtualizacaoCrismandos/
+
+# Logs e cache
+*.log
+error_log
+/logs/
+
+# IDE / SO
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
